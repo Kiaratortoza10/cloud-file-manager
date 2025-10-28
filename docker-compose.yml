@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./backend/uploads:/app/uploads
+    depends_on:
+      - sftp
+
+  sftp:
+    image: atmoz/sftp
+    volumes:
+      - ./files:/home/user/files
+    ports:
+      - "22:22"
+    command: user:12345:1001
